@@ -1,0 +1,10 @@
+{
+  "name": "pushpak",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Pushpak: a browser app that reads any ELM327-compatible OBD2 adapter and records every drive.",
+  "scripts": {
+    "test": "node tests/adapter-sim.test.js",
+    "start": "python3 -m http.server 8000 --directory public"
+  }
+}

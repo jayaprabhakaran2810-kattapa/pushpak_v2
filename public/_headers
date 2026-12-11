@@ -1,0 +1,10 @@
+/*
+  Permissions-Policy: bluetooth=(self), serial=(self), usb=(self)
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+/sw.js
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache

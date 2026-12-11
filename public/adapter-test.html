@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pushpak adapter test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@500&display=swap">
+<style>
+:root{--ink:#242423;--dk:#43423f;--cg:#5f5e5a;--fog:#b3b2ad;--mist:#cfcdc8;--paper:#dddcd7;--ground:#e8e7e3;--pl:#f1f0ec;--red:#c43c2f;--amb:#b87415;--grn:#2e8b57;--gry:#7a7974}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.45 Barlow,"Helvetica Neue",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 80px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;gap:16px;align-items:center}
+header h1{margin:0;font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+header p{margin:4px 0 0;color:var(--dk);max-width:620px}
+section{border:2px solid var(--ink);background:var(--pl)}
+h2{margin:0;padding:10px 14px;border-bottom:2px solid var(--ink);font:600 15px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.cb{padding:14px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--dk)}
+.cap{font:400 12px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--cg)}
+button{font:600 16px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--pl);cursor:pointer}
+button.ghost{background:var(--pl);color:var(--ink)}
+button:hover:not(:disabled){background:var(--pl);color:var(--ink)}
+button.ghost:hover:not(:disabled){background:var(--ink);color:var(--pl)}
+button:disabled{background:var(--mist);border-color:var(--fog);color:var(--cg);cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle;background:var(--gry)}
+.sd.r{background:var(--red)}.sd.a{background:var(--amb)}.sd.g{background:var(--grn)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.opt{border:2px solid var(--ink);padding:14px;display:flex;flex-direction:column;gap:10px}
+.opt b{font:600 18px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th{padding:9px 14px;text-align:left;font:600 13px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--paper);border-bottom:2px solid var(--ink)}
+td{padding:9px 14px;border-bottom:1px solid var(--mist);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.m{font:500 13px/1.4 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+.tw{overflow-x:auto}
+.con{background:var(--ink);color:var(--pl);font:400 12.5px/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;padding:12px 14px;height:280px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.con .tx{color:var(--fog)}.con .sy{color:#ffb020}
+.verdict{border:2px solid var(--ink);padding:12px 14px;font-size:15px;background:var(--paper)}
+.verdict b{display:block;font:600 16px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+@media (max-width:600px){header h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 48 48" width="44" height="44" role="img" aria-label="Pushpak logo"><rect width="48" height="48" fill="#242423"></rect><circle cx="24.0" cy="24.0" r="20.5" fill="none" stroke="#f1f0ec" stroke-width="1.3"></circle><polygon points="20.0,16.9 24.5,5.7 28.0,7.1 23.5,18.3" fill="#f1f0ec"></polygon><polygon points="29.6,18.0 41.5,18.8 41.3,22.6 29.3,21.8" fill="#f1f0ec"></polygon><polygon points="31.4,27.4 34.3,39.1 30.7,40.0 27.8,28.3" fill="#f1f0ec"></polygon><polygon points="23.0,32.1 12.9,38.5 10.9,35.3 21.0,28.9" fill="#f1f0ec"></polygon><polygon points="16.0,25.6 6.8,17.9 9.2,15.0 18.4,22.7" fill="#f1f0ec"></polygon><circle cx="24.0" cy="24.0" r="2.3" fill="#f1f0ec"></circle></svg>
+<div><h1>Adapter test</h1><p>Check that your OBD2 adapter and your car talk to this laptop. It works with any adapter that uses the ELM327 command set, which covers most cheap adapters and STN-based ones such as OBDLink. Nothing leaves your computer. Park the car, switch the ignition on, and do not run this while driving.</p></div>
+</header>
+
+<section><h2>1 · This browser</h2><div class="cb"><div class="row" id="caps"></div><p class="note">You need Chrome or Edge on a laptop. Safari and Firefox cannot talk to adapters from a web page. Save this file and open it in Chrome, or run it from a local server.</p></div></section>
+
+<section><h2>2 · Connect</h2><div class="cb"><div class="opts">
+<div class="opt"><b>Bluetooth serial or USB</b><p class="note">Use this if you paired the adapter in your computer's Bluetooth settings (the PIN is usually 1234 or 0000), or if it plugs into USB. Most inexpensive adapters are this kind.</p><div class="row"><button id="bSerial" type="button">Connect serial</button></div></div>
+<div class="opt"><b>Bluetooth Low Energy</b><p class="note">Use this if the adapter does not appear in your Bluetooth settings, and only shows up inside apps. Some newer adapters work this way.</p><div class="row"><button id="bBle" type="button">Connect Low Energy</button></div></div>
+</div>
+<div class="row"><span id="conn" class="cap"><i class="sd"></i>Not connected</span><button id="bOff" class="ghost" type="button" disabled>Disconnect</button></div></div></section>
+
+<section><h2>3 · Run the test</h2><div class="cb"><div class="row"><button id="bRun" type="button" disabled>Run test</button><span id="prog" class="cap"></span></div><p class="note">It resets the adapter, reads battery voltage, asks the car which readings it supports, then reads engine speed, vehicle speed, coolant temperature and a few more. It only reads. It never changes anything in the car.</p></div></section>
+
+<section><h2>4 · Results</h2><div class="cb"><div id="verdict" class="verdict"><b>Waiting</b>Connect an adapter and press Run test.</div><div class="tw"><table><thead><tr><th style="width:34%">Check</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table></div><div class="tw"><table><thead><tr><th style="width:34%">Reading</th><th style="width:20%">Value</th><th>Raw reply</th></tr></thead><tbody id="vals"><tr><td colspan="3" class="cap">No readings yet.</td></tr></tbody></table></div></div></section>
+
+<section><h2>5 · Raw log</h2><div class="cb"><div id="con" class="con" role="log" aria-label="Raw adapter conversation"></div><div class="row"><button id="bCopy" class="ghost" type="button">Copy report</button><span id="copied" class="cap"></span></div><p class="note">The report has the full conversation and your results. The vehicle number is masked. Paste it back to get help reading it.</p></div></section>
+</main>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tr=null, buf='', waiter=null, t0=Date.now(), LOG=[];
+var R={conn:'',baud:'',device:'',adapter:'',protocol:'',volt:'',supported:'',vin:'',vals:[],checks:[]};
+var SERVICES=[0xfff0,0xffe0,0x18f0,0xfee0,'0000fff0-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb','000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2','bef8d6c9-9c21-4c9e-b632-bd58c1009f9f','49535343-fe7d-4ae5-8fa9-9fafd205e455'];
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function log(kind,text){
+  var s=((Date.now()-t0)/1000).toFixed(1); LOG.push({k:kind,t:s,x:text});
+  var c=$('con'), d=document.createElement('div');
+  d.className=kind==='tx'?'tx':kind==='sys'?'sy':'';
+  d.textContent=s.padStart(6,' ')+'  '+(kind==='tx'?'> ':kind==='rx'?'< ':'· ')+text.replace(/\r/g,'\\r').replace(/\n/g,'\\n');
+  c.appendChild(d); c.scrollTop=c.scrollHeight;
+}
+function dot(c){return '<i class="sd '+c+'"></i>'}
+function setConn(txt,c){ $('conn').innerHTML=dot(c)+esc(txt); }
+
+// ---- capabilities
+(function(){
+  var items=[['Secure page',window.isSecureContext],['Web Serial','serial' in navigator],['Web Bluetooth','bluetooth' in navigator]];
+  $('caps').innerHTML=items.map(function(i){return '<span class="cap">'+dot(i[1]?'g':'r')+i[0]+(i[1]?' available':' not available')+'</span>'}).join('');
+  if(!('serial' in navigator)) $('bSerial').disabled=true;
+  if(!('bluetooth' in navigator)) $('bBle').disabled=true;
+})();
+
+// ---- transport plumbing
+function onData(txt){
+  log('rx',txt); buf+=txt;
+  if(buf.indexOf('>')>=0 && waiter){ var w=waiter; waiter=null; var out=buf; buf=''; w(out); }
+}
+function send(cmd,timeout){
+  return new Promise(function(res){
+    buf=''; var done=false;
+    var tm=setTimeout(function(){ if(done)return; done=true; waiter=null; res({text:buf,timeout:true}); },timeout||5000);
+    waiter=function(out){ if(done)return; done=true; clearTimeout(tm); res({text:out,timeout:false}); };
+    log('tx',cmd);
+    Promise.resolve(tr.write(cmd+'\r')).catch(function(e){ log('sys','write failed: '+e.message); });
+  });
+}
+var enc=new TextEncoder(), dec=new TextDecoder();
+
+function serialTransport(port){
+  var reader=port.readable.getReader(), writer=port.writable.getWriter(), stop=false;
+  (async function(){
+    try{ while(!stop){ var r=await reader.read(); if(r.done)break; if(r.value) onData(dec.decode(r.value)); } }
+    catch(e){ if(!stop) log('sys','read ended: '+e.message); }
+  })();
+  return { write:function(s){return writer.write(enc.encode(s))},
+    close:async function(){ stop=true; try{await reader.cancel()}catch(e){} try{reader.releaseLock()}catch(e){} try{writer.releaseLock()}catch(e){} try{await port.close()}catch(e){} } };
+}
+async function connectSerial(){
+  var port=await navigator.serial.requestPort();
+  var bauds=[38400,9600,115200,57600,19200];
+  for(var i=0;i<bauds.length;i++){
+    try{ await port.open({baudRate:bauds[i]}); }catch(e){ log('sys','could not open at '+bauds[i]+': '+e.message); continue; }
+    tr=serialTransport(port);
+    setConn('Trying '+bauds[i]+' baud…','a');
+    var r=await send('ATZ',3500);
+    if(/ELM|STN|OBD|OK/i.test(r.text)){ R.conn='serial'; R.baud=bauds[i]; return true; }
+    log('sys','no answer at '+bauds[i]+' baud'); await tr.close(); tr=null;
+  }
+  return false;
+}
+async function connectBle(){
+  var dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SERVICES});
+  R.device=dev.name||'(no name)'; log('sys','selected '+R.device);
+  var server=await dev.gatt.connect(), services=await server.getPrimaryServices(), wch=null, nch=null;
+  for(var i=0;i<services.length;i++){
+    var chars=await services[i].getCharacteristics();
+    for(var j=0;j<chars.length;j++){
+      var c=chars[j], p=Object.keys(c.properties).filter(function(k){return c.properties[k]}).join('/');
+      log('sys','service '+services[i].uuid.slice(4,8)+' characteristic '+c.uuid.slice(4,8)+' ['+p+']');
+      if(!nch&&(c.properties.notify||c.properties.indicate)) nch=c;
+      if(!wch&&(c.properties.write||c.properties.writeWithoutResponse)) wch=c;
+    }
+  }
+  if(!nch||!wch){ log('sys','no usable write and notify characteristics were found'); try{dev.gatt.disconnect()}catch(e){} return false; }
+  await nch.startNotifications();
+  nch.addEventListener('characteristicvaluechanged',function(e){ onData(dec.decode(e.target.value)); });
+  tr={ write:async function(s){ var d=enc.encode(s); for(var o=0;o<d.length;o+=20){ var part=d.slice(o,o+20); if(wch.properties.writeWithoutResponse) await wch.writeValueWithoutResponse(part); else await wch.writeValue(part); } },
+       close:function(){ try{dev.gatt.disconnect()}catch(e){} } };
+  R.conn='ble';
+  var r=await send('ATZ',4000);
+  return /ELM|STN|OBD|OK/i.test(r.text);
+}
+async function doConnect(fn){
+  $('bSerial').disabled=true; $('bBle').disabled=true;
+  try{
+    setConn('Choose your adapter in the browser window…','a');
+    var ok=await fn();
+    if(ok){ setConn('Connected ('+(R.conn==='serial'?'serial at '+R.baud+' baud':'Low Energy, '+R.device)+')','g'); $('bRun').disabled=false; $('bOff').disabled=false; }
+    else { setConn('Connected, but the adapter did not answer. Try the other connection type.','r'); if(tr){await tr.close();tr=null;} $('bSerial').disabled=!('serial' in navigator); $('bBle').disabled=!('bluetooth' in navigator); }
+  }catch(e){ log('sys','connect error: '+e.message); setConn('Not connected: '+e.message,'r'); $('bSerial').disabled=!('serial' in navigator); $('bBle').disabled=!('bluetooth' in navigator); }
+}
+$('bSerial').onclick=function(){doConnect(connectSerial)};
+$('bBle').onclick=function(){doConnect(connectBle)};
+$('bOff').onclick=async function(){ if(tr){await tr.close(); tr=null;} setConn('Not connected','n'); $('bRun').disabled=true; $('bOff').disabled=true; $('bSerial').disabled=!('serial' in navigator); $('bBle').disabled=!('bluetooth' in navigator); };
+
+// ---- parsing helpers
+function hexBytes(text){
+  var out=[];
+  text.split(/[\r\n]+/).forEach(function(line){
+    line=line.replace(/^\s*[0-9A-F]:/i,'').replace(/>/g,'').trim();
+    if(!line||/^[0-9A-F]{3}$/.test(line)) return;
+    if(/^([0-9A-F]{2}\s*)+$/i.test(line)) line.replace(/\s+/g,'').match(/.{2}/g).forEach(function(b){out.push(b.toUpperCase())});
+  });
+  return out;
+}
+function dataFor(text,mode,pid,n){
+  var b=hexBytes(text), head=[(parseInt(mode,16)+0x40).toString(16).toUpperCase().padStart(2,'0')].concat(pid?[pid]:[]);
+  for(var i=0;i<=b.length-head.length;i++){
+    var ok=true; for(var k=0;k<head.length;k++) if(b[i+k]!==head[k]){ok=false;break}
+    if(ok){ var d=b.slice(i+head.length,i+head.length+(n||99)).map(function(h){return parseInt(h,16)}); if(!n||d.length>=n) return d; }
+  }
+  return null;
+}
+var PIDS=[
+ ['010C','Engine speed',2,function(d){return ((d[0]*256+d[1])/4).toFixed(0)+' rpm'}],
+ ['010D','Vehicle speed',1,function(d){return d[0]+' km/h'}],
+ ['0105','Coolant temperature',1,function(d){return (d[0]-40)+' °C'}],
+ ['010F','Intake air temperature',1,function(d){return (d[0]-40)+' °C'}],
+ ['0104','Engine load',1,function(d){return (d[0]*100/255).toFixed(1)+' %'}],
+ ['0111','Throttle position',1,function(d){return (d[0]*100/255).toFixed(1)+' %'}],
+ ['0110','Air flow',2,function(d){return ((d[0]*256+d[1])/100).toFixed(1)+' g/s'}],
+ ['0142','Control module voltage',2,function(d){return ((d[0]*256+d[1])/1000).toFixed(2)+' V'}],
+ ['012F','Fuel tank level',1,function(d){return (d[0]*100/255).toFixed(0)+' %'}]
+];
+function yearOf(vin){ var yc='ABCDEFGHJKLMNPRSTVWXY123456789', i=yc.indexOf(vin[9]); if(i<0) return ''; return String(/[A-Z]/.test(vin[6])?2010+i:1980+i); }
+
+function setChecks(){
+  $('checks').innerHTML=R.checks.map(function(c){return '<tr><td>'+dot(c[0])+esc(c[1])+'</td><td>'+esc(c[2])+'</td></tr>'}).join('');
+}
+function setVals(){
+  $('vals').innerHTML=R.vals.length?R.vals.map(function(v){return '<tr><td>'+dot(v[3])+esc(v[0])+'</td><td class="m">'+esc(v[1])+'</td><td class="m">'+esc(v[2])+'</td></tr>'}).join(''):'<tr><td colspan="3" class="cap">No readings yet.</td></tr>';
+}
+function verdict(title,msg){ $('verdict').innerHTML='<b>'+esc(title)+'</b>'+esc(msg); }
+function clean(t){ return t.replace(/>/g,'').replace(/[\r\n]+/g,' ').trim(); }
+
+async function runTest(){
+  $('bRun').disabled=true; R.checks=[]; R.vals=[]; R.vin=''; R.volt=''; R.protocol=''; R.supported=''; R.adapter='';
+  setChecks(); setVals(); verdict('Testing','Please wait. This takes up to a minute.');
+  function prog(t){ $('prog').textContent=t; }
+  prog('Resetting the adapter…');
+  var z=await send('ATZ',4000);
+  var ver=(clean(z.text).match(/(ELM\d+[^ ]*\s*v?[\d.]*|STN\d+[^ ]*)/i)||[''])[0];
+  R.adapter=ver||clean(z.text);
+  var adapterOk=!z.timeout||/ELM|STN/i.test(z.text);
+  R.checks.push([adapterOk?'g':'r','Adapter answers',adapterOk?(ver||'Yes'):'No answer. Check the connection and try again.']); setChecks();
+  if(!adapterOk){ verdict('The adapter is not answering','The connection opened, but nothing came back. Try the other connection type, or unplug the adapter for ten seconds and plug it in again.'); $('bRun').disabled=false; prog(''); return; }
+  for(var i=0;i<4;i++){ var cmds=['ATE0','ATL0','ATH0','ATSP0']; await send(cmds[i],2500); }
+  prog('Reading battery voltage…');
+  var rv=await send('ATRV',3000), vm=clean(rv.text).match(/([0-9]+\.?[0-9]*)\s*V/i);
+  if(vm){ R.volt=vm[1]+' V'; var vv=parseFloat(vm[1]); R.checks.push([vv<11.5?'r':vv<12.2?'a':'g','Battery voltage at the port',R.volt+(vv>=13?' (engine charging)':vv>=12.2?' (engine off, healthy)':' (low)')]); }
+  else R.checks.push(['a','Battery voltage at the port','The adapter did not report a voltage']);
+  setChecks();
+  prog('Asking the car what it supports… this can take several seconds');
+  var s0=await send('0100',12000), d0=dataFor(s0.text,'01','00',4);
+  if(!d0){
+    var msg=clean(s0.text);
+    R.checks.push(['r','The car answers','No. The adapter said: '+(msg||'nothing')]); setChecks();
+    var hint='The adapter works, but the car did not answer. Switch the ignition on (the engine can stay off), wait ten seconds, and run the test again. If it still fails, push the adapter firmly into the port, and check that your car supports OBD2 (most petrol cars from 2001 and diesels from 2004 do).';
+    if(/UNABLE|BUS INIT|ERROR/i.test(msg)) hint='The adapter could not start a conversation with the car. '+hint;
+    verdict('Adapter works, car not answering',hint); $('bRun').disabled=false; prog(''); return;
+  }
+  var cnt=0; d0.forEach(function(b){ for(var k=0;k<8;k++) if(b&(1<<k)) cnt++; });
+  R.supported=cnt+' of 32 readings (01–20)';
+  var dp=await send('ATDP',3000); R.protocol=clean(dp.text).replace(/^ATDP\s*/i,'');
+  R.checks.push(['g','The car answers','Yes. '+R.supported+(R.protocol?'. Protocol: '+R.protocol:'')]); setChecks();
+  var ok=0;
+  for(var p=0;p<PIDS.length;p++){
+    prog('Reading '+PIDS[p][1].toLowerCase()+'…');
+    var r=await send(PIDS[p][0],5000), d=dataFor(r.text,'01',PIDS[p][0].slice(2),PIDS[p][2]);
+    if(d){ ok++; R.vals.push([PIDS[p][1],PIDS[p][3](d),clean(r.text),'g']); }
+    else R.vals.push([PIDS[p][1],'Not reported',clean(r.text),'n']);
+    setVals();
+  }
+  R.checks.push([ok>=3?'g':ok?'a':'r','Live readings',ok+' of '+PIDS.length+' readings came back']); setChecks();
+  prog('Reading the vehicle number…');
+  var vn=await send('0902',9000), b=hexBytes(vn.text), idx=-1;
+  for(var i2=0;i2<b.length-2;i2++) if(b[i2]==='49'&&b[i2+1]==='02'){idx=i2;break}
+  if(idx>=0){ var chars=b.slice(idx+3).map(function(h){return parseInt(h,16)}).filter(function(c){return c>=48&&c<=90}).slice(-17).map(function(c){return String.fromCharCode(c)}).join(''); if(chars.length===17){ R.vin=chars.slice(0,3)+'••••••'+chars[9]+'•••••••'; var y=yearOf(chars); R.checks.push(['g','Vehicle number (masked)',R.vin+(y?' · model year '+y:'')]); } }
+  if(!R.vin) R.checks.push(['n','Vehicle number','Not reported. Many bikes and older cars do not send it.']);
+  setChecks(); prog('');
+  if(ok>=3) verdict('Everything works','The adapter, the car and the live readings all answered. Pushpak will be able to read this vehicle. Copy the report and keep it for the build.');
+  else verdict('Partly working','The car answered, but few readings came back. Run the test again with the engine running (parked, handbrake on), then copy the report.');
+  $('bRun').disabled=false;
+}
+$('bRun').onclick=runTest;
+
+// ---- report
+$('bCopy').onclick=async function(){
+  var lines=['Pushpak adapter test','Browser: '+navigator.userAgent,'Connection: '+(R.conn||'none')+(R.baud?' at '+R.baud+' baud':'')+(R.device?' ('+R.device+')':''),'Adapter: '+R.adapter,'Battery: '+R.volt,'Protocol: '+R.protocol,'Supported: '+R.supported,'Vehicle number: '+(R.vin||'not reported'),'','Checks:'];
+  R.checks.forEach(function(c){lines.push(' - '+c[1]+': '+c[2])});
+  lines.push('','Readings:'); R.vals.forEach(function(v){lines.push(' - '+v[0]+': '+v[1]+'   raw: '+v[2])});
+  lines.push('','Conversation:'); LOG.slice(0,300).forEach(function(l){ lines.push(l.t+'s '+(l.k==='tx'?'> ':l.k==='rx'?'< ':'· ')+l.x.replace(/\r/g,'\\r').replace(/\n/g,'\\n')) });
+  var text=lines.join('\n');
+  try{ await navigator.clipboard.writeText(text); $('copied').textContent='Copied.'; }
+  catch(e){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); $('copied').textContent='Copied.';}catch(e2){$('copied').textContent='Could not copy. Select the raw log and copy it by hand.';} document.body.removeChild(ta); }
+};
+setConn('Not connected','n');
+})();
+</script>
+</body>
+</html>
